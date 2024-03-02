@@ -1,1 +1,3 @@
-Welcome to the privshare-agg wiki!
+- **PrivShare** is a protocol based on fully homomorphic encryption (FHE) designed for the efficient processing of private queries. 
+- The repository includes the implementation of the protocol for aggregation queries, including COUNT and SUM, and supports a wide range of predicates. 
+- This wiki provides detailed information necessary for understanding the design of the protocol.
