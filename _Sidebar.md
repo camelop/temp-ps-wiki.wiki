@@ -1,8 +1,9 @@
 - [Home](./home)
 - [Overview](./Overview)
 - [Preliminaries](./Preliminaries)
-- [Query and Preprocessing](./Query-and-Preprocessing)
-- [Protocol Outline](./Protocol-Outline)
-- [PIR and Boolean Circuit](./PIR-and-Boolean-Circuit)
-- [Batched Elementwise Mapping](./Batched-Elementwise-Mapping)
+- PrivShare Aggregation Protocol
+  - [Query and Preprocessing](./Query-and-Preprocessing)
+  - [Protocol Outline](./Protocol-Outline)
+  - [PIR and Boolean Circuit](./PIR-and-Boolean-Circuit)
+  - [Batched Elementwise Mapping](./Batched-Elementwise-Mapping)
 - ...
