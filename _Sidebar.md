@@ -2,6 +2,6 @@
 - [Overview](./Overview)
 - [Preliminaries](./Preliminaries)
 - [Query and Preprocessing](./Query-and-Preprocessing)
-- [Private Information Retrieval and Boolean Circuit](./Private-Information-Retrieval-and-Boolean-Circuit)
+- [PIR and Boolean Circuit](./PIR-and-Boolean-Circuit)
 - [Batched Elementwise Mapping](./Batched-Elementwise-Mapping)
 - ...
