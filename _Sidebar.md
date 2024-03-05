@@ -1,3 +1,3 @@
 - [Home](./home)
-- [Protocol Functionality](./Protocol-Functionality)
+- [Overview](./Overview)
 - [Preliminaries](./Preliminaries)
