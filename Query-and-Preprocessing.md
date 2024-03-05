@@ -9,7 +9,7 @@ where
     l_shipdate <= date '1998-09-01'
 ```
 
-Concretely, the table `lineitem` in the database can be treated as a list of records. For example,
+Concretely, the table `lineitem` in the database can be treated as a list of records (irrelevant columns omitted). For example,
 
 ```csv
 l_quantity,l_shipdate 
@@ -42,3 +42,4 @@ l_quantity_int,l_shipdate_int
 ...
 ```
 
+Then the problem becomes how to obliviously filter the records and sum the result in an efficient manner.
