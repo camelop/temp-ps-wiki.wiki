@@ -11,4 +11,4 @@
   - [Batched Elementwise Mapping](./Batched-Elementwise-Mapping)
   - [Efficient Multi-Cipher Reduction](./Efficient-Multi‐Cipher-Reduction)
 - System Optimizations
-  - [Paralization]
+  - [Paralization](./Paralization)
