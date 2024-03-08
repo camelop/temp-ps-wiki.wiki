@@ -1,0 +1,1 @@
+In the aggregation step of the protocol, the server reduces multiple ciphertexts into one.
