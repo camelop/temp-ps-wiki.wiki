@@ -4,11 +4,11 @@
 - Basic Aggregation Protocol
   - [Query and Preprocessing](./Query-and-Preprocessing)
   - [Protocol Outline](./Protocol-Outline)
-  - [Filtering](./Filtering)
-  - [Aggregating](./Aggregating)
-  - [Full Query Support](./Full-Query-Support)
+  - :construction: [Filtering](./Filtering)
+  - :construction: [Aggregating](./Aggregating)
+  - :construction: [Full Query Support](./Full-Query-Support)
 - Core Protocol Optimizations
-  - [Batched Elementwise Mapping](./Batched-Elementwise-Mapping)
-  - [Efficient Multi-Cipher Reduction](./Efficient-Multi‐Cipher-Reduction)
+  - :construction: [Batched Elementwise Mapping](./Batched-Elementwise-Mapping)
+  - :construction: [Efficient Multi-Cipher Reduction](./Efficient-Multi‐Cipher-Reduction)
 - System Optimizations
-  - [Paralization](./Paralization)
+  - :construction: [Paralization](./Paralization)
