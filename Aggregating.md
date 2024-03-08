@@ -10,17 +10,6 @@
 =>
 [3 0 0 0 0 0 0 0]
 ```
-- Then, for multiple ciphertexts computed from the whole database
-```
-[3 0 0 0 0 0 0 0]
-[4 0 0 0 0 0 0 0]
-=>
-[3 4 0 0 0 0 0 0]  
-```
-- Numerical analysis
-  - It is fine to add up values in the same ciphertext in one slot because $2^{14} < 2^{17}$.
-  - In this way, we can merge 2^14 ciphertexts into one ciphertext.
-  - We can further save the space by merging the result of each $2^3$ ciphertext if the space is not enough.
 - How: use rotation and masking
 ```
 rot0:  [1 0 0 1 0 0 1 0]
@@ -39,6 +28,17 @@ result =  [3 3 3 3 3 3 3 3]
          *[1 0 0 0 0 0 0 0]
        =  [3 0 0 0 0 0 0 0]
 ```
+- Then, for multiple ciphertexts computed from the whole database
+```
+[3 0 0 0 0 0 0 0]
+[4 0 0 0 0 0 0 0]
+=>
+[3 4 0 0 0 0 0 0]  
+```
+- Numerical analysis
+  - It is fine to add up values in the same ciphertext in one slot because $2^{14} < 2^{17}$.
+  - In this way, we can merge 2^14 ciphertexts into one ciphertext.
+  - We can further save the space by merging the result of each $2^3$ ciphertext if the space is not enough.
 
 # SUM query
 
