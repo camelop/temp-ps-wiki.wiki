@@ -6,7 +6,7 @@ For the server to obliviously process the query, PrivShare includes two major st
 
 ## Private information retrieval (PIR)
 
-To filter the record, PrivShare takes an approach similar to private information retrieval (PIR), which generates indicators representing whether the record is relevant. Here we provide an example to explain the basic idea of PIR. Assume a simple case that the server has $8$ records $v0, v1, ..., v7$ and assume a BFV batching vector size $n=1$ to discuss a non-batched version. To retrieve **$v5$**, the client sends $8$ ciphertexts:
+PrivShare takes an approach similar to private information retrieval (PIR), which generates indicators representing whether the record is relevant. Here we provide an example to explain the basic idea of PIR. Assume a simple case that the server has $8$ records $v0, v1, ..., v7$ and assume a BFV batching vector size $n=1$ to discuss a non-batched version. To retrieve **$v5$**, the client sends $8$ ciphertexts:
 
 |||
 | --- | --- |
