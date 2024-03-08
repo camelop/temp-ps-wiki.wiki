@@ -1,9 +1,14 @@
 - [Home](./home)
 - [Overview](./Overview)
 - [Preliminaries](./Preliminaries)
-- PrivShare Aggregation Protocol
+- Basic Aggregation Protocol
   - [Query and Preprocessing](./Query-and-Preprocessing)
   - [Protocol Outline](./Protocol-Outline)
   - [Filtering](./Filtering)
+  - [Aggregating](./Aggregating)
+  - [Full Query Support](./Full-Query-Support)
+- Core Protocol Optimizations
   - [Batched Elementwise Mapping](./Batched-Elementwise-Mapping)
-- ...
+  - [Efficient Multi-Cipher Reduction](./Efficient-Multi‐Cipher-Reduction)
+- System Optimizations
+  - [Paralization]
