@@ -4,6 +4,6 @@
 - PrivShare Aggregation Protocol
   - [Query and Preprocessing](./Query-and-Preprocessing)
   - [Protocol Outline](./Protocol-Outline)
-  - [PIR and Boolean Circuit](./PIR-and-Boolean-Circuit)
+  - [Filtering](./Filtering)
   - [Batched Elementwise Mapping](./Batched-Elementwise-Mapping)
 - ...
