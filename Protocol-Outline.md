@@ -1,4 +1,4 @@
-The PrivShare aggregation protocol follows a simple **one-round** structure. The client sends the query structure in plaintext and the query parameters in ciphertext to the server. The server processes the query and then returns ciphertexts to the client. Finally, the client decrypts the ciphertext to learn the aggregation result. 
+The PrivShare aggregation protocol follows a simple **one-round** structure. The client sends the query template in plaintext (assumed to be public) and the query parameters in ciphertext to the server. The server processes the query and then returns ciphertexts to the client. Finally, the client decrypts the ciphertext to learn the aggregation result. 
 
 For the server to obliviously process the query, PrivShare includes two major steps:
 - Filter the record: given a query with encrypted parameters, filter out irrelevant records in an oblivious way
