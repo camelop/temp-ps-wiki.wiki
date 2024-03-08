@@ -1,0 +1,1 @@
+The PrivShare aggregation protocol obliviously filters the database record by constructing encrypted indicator vectors.
