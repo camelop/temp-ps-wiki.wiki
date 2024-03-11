@@ -77,7 +77,7 @@ where
    col_a = 2
 ```
 
-Let's first assuming a BFV batching vector size n=1 to discuss a non-batched version. Then applying the idea of PIR, the client sends a "mapping" that encodes either certain value is selected:
+Let's first assuming a BFV batching vector size n=1 to discuss **a non-batched version**. Then applying the idea of PIR, the client sends a "mapping" that encodes either certain value is selected:
 
 |||
 |--|--|
@@ -90,7 +90,9 @@ Then, the server picks the corresponding ciphertext to form a list of indicators
 |Server computes| mapping[5],mapping[0],mapping[2],mapping[0],mapping[6] |
 || = Enc(0),Enc(0),Enc(1),Enc(0),Enc(0)|
 
-which are the required indicators. Reorganizing this into the batched version where n=256 :
+which are the required indicators. 
+
+Reorganizing this into **the batched version** where n=256 :
 
 |||
 |--|--|
