@@ -46,7 +46,7 @@ To apply in our example, we have:
 
 Which matches our required result. Note that the same procedure also applies to the homormophically encrypted indicator vectors. 
 
-## 8-bit Equality check
+## 8-bit equality check
 
 One most common query predicate is euqality check. In general, it takes the following form:
 
