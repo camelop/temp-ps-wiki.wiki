@@ -151,6 +151,12 @@ One problem of this approach is that, the number of required operations is linea
 
 ### Method B: Bitwise circuit
 
+Instead of checking equality by "indexing"/"mapping", it is also possible to decompose the task to check each of the 8 bits. Specifically, for checking `where col_x = v`, we can write `v` in the binary representation as `v=v0 * 2^0 + v1 * 2^1 + ... + v7 * 2^7`, where `v0..v7` are binary values. Then for each record, we conduct bitwise checking as `EQ(a, b)=`, then combine the result with boolean "AND" operation as mentioned above.
+
+For simplicity of discussion, here we give examples for the non-batched form. The batched form follows the same protocol procedure.
+
+TODO
+
 # :construction: below to be revised
 
 - **Method 2 - bit circuit**:
