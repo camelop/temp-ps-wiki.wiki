@@ -138,7 +138,7 @@ Note that there is a simple optimization to this direct method, which saves one 
 ```
 ==|where col_a = 2|==>
 
-  (↓ mapping )       (↓ mask )          (↓ calculated offset )
+  (↓ mapping )       (↓ mask )             (↓ calculated offset )
   Enc[0,0,1,0,...] * [0,0,0,0,0,1,0,0,...], 5-0 )
 + Enc[0,0,1,0,...] * [1,0,0,0,0,0,0,0,...], 0-1 )
 + Enc[0,0,1,0,...] * [0,0,1,0,0,0,0,0,...], 2-2 )
