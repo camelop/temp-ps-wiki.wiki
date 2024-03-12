@@ -17,7 +17,7 @@ rid,col_a,col_b
 
 For query predicates:
 
-```csv
+```sql
 where
     (col_a < 1 OR col_a > 5)
     AND col_b < 4
@@ -198,19 +198,3 @@ Solution:
 - For example, for 16-bit eq check
   - Run two 8-bit eq check with method 1
   - Use AND to connect them
-
-## 8-bit Range query
-
-- Discussion: similar to method 1 and method 2
-
-## Range query for more bits
-
-- Similar idea of combining method 1 and method 2, but the boolean combination is more complicated
-```
-AB > CD
-<=>
-A > C
-OR
-A = C AND B > D
-```
-- As a result, range queries for more bits involve both 8-bit eq checks and 8-bit range queries.
