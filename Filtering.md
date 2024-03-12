@@ -151,30 +151,43 @@ One problem of this approach is that, the number of required operations is linea
 
 ### Method B: Bitwise circuit
 
-Instead of checking equality by "indexing"/"mapping", it is also possible to decompose the task to check each of the 8 bits. Specifically, for checking `where col_x = v`, we can write `v` in the binary representation as `v=v0 * 2^0 + v1 * 2^1 + ... + v7 * 2^7`, where `v0..v7` are binary values. Then for each record, we conduct bitwise checking as `EQ(a, b)=`, then combine the result with boolean "AND" operation as mentioned above.
+Instead of checking equality by "indexing"/"mapping", it is also possible to decompose the task to check each of the 8 bits. Specifically, for checking `where col_x = v`, we can write `v` in the binary representation as `v=v0 * 2^0 + v1 * 2^1 + ... + v7 * 2^7`, where `v0..v7` are binary values. Then for each record, we conduct bitwise checking as `EQ(a, b) = 1 + 2 * a * b - a - b`, then combine the result with boolean "AND" operation as mentioned above.
 
-For simplicity of discussion, here we give examples for the non-batched form. The batched form follows the same protocol procedure.
+For simplicity of discussion, here we give examples for **the non-batched form**. Say we want to run equality check `where col_a=2` for the first record:
 
-TODO
-
-# :construction: below to be revised
-
-- **Method 2 - bit circuit**:
-  - Just discuss the unbatched version for simplicity
-  - Client sends Enc[v >> 0 & 1], Enc[v >> 1 & 1], ... , Enc[v >> 8 & 1], which is the bit representation
-  - For a server with records db = [63, 71, 58, ...] where $0 \le db[i] \le 256$
 ```
-indicator[0] =  ( (63 >> 0 & 1) ? (1 - Enc[v >> 0 & 1]) : Enc[v >> 0 & 1] )
-              * ( (63 >> 1 & 1) ? (1 - Enc[v >> 1 & 1]) : Enc[v >> 1 & 1] )
-              * ( (63 >> 2 & 1) ? (1 - Enc[v >> 2 & 1]) : Enc[v >> 2 & 1] )
-              * ...
-indicator[1] =  ( (71 >> 0 & 1) ? (1 - Enc[v >> 0 & 1]) : Enc[v >> 0 & 1] )
-              * ...
-...
+(database, col_b omitted)
+rid,col_a
+0,5
 ```
-   - You can also batch this (for simplicity, omit the discussion)
+
+For the query $2_{10}=00000010_2$, 
+
+|||
+|--|--|
+|Client sends|v=[Enc(0),Enc(0),Enc(0),Enc(0),Enc(0),Enc(0),Enc(1),Enc(0)]|
+
+With the value to be checked $5_{10}=00000101_2$, server computes:
+
+```
+ind =   (1 + 2 * Enc(0) * 1 - Enc(0) - 1)  # match v0
+      * (1 + 2 * Enc(1) * 0 - Enc(1) - 0)  # match v1
+      * (1 + 2 * Enc(0) * 1 - Enc(0) - 1)  # match v2
+      * (1 + 2 * Enc(0) * 0 - Enc(0) - 0)  # match v3
+      * (1 + 2 * Enc(0) * 0 - Enc(0) - 0)  # match v4
+      * (1 + 2 * Enc(0) * 0 - Enc(0) - 0)  # match v5
+      * (1 + 2 * Enc(0) * 0 - Enc(0) - 0)  # match v6
+      * (1 + 2 * Enc(0) * 0 - Enc(0) - 0)  # match v7 
+    = Enc(0)
+```
+
+**The batched form** follows the same protocol procedure in a vectorized form.
+
+Compared with method A, method B is easier to batch and requires less encrypted values for the input. However, it requires more multiplication operations which is linear to the bit width of the targetting range value. 
 
 ## Equality check for more bits
+
+# :construction: below to be revised
 
 For 16-bit and 32-bit equality check
 - Problem with method 1: requires a very long vector to store 2^16, 2^32 encrypted values
