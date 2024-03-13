@@ -190,15 +190,15 @@ Compared with method A, method B is easier to batch and requires less encrypted 
 Real-world queries often involves equality checks for more bits. However, both methods mentioned above becomes impractical when there are more bits to be checked. For example, for 32-bit equality check,
 - For method A, the client needs to send $2^{32}$ encrypted values to represent the mapping, which is communication inefficient.
 - For method B, the server needs to process $32$ sequential multiplications, which exceeds the noise budget for most sets of practical HE parameters.
- 
-# :construction: below to be revised
 
-For 16-bit and 32-bit equality check
-- Problem with method 1: requires a very long vector to store 2^16, 2^32 encrypted values
-- Problem with method 2: too many multiplication layers exceeding noise budget
+The PrivShare protocol combines two methods to form a practical solution. The idea is to conduct multiple 8-bit equality checks in method A and use "AND" operations to combine them similar to method B. For example, for a 32-bit value $<ABCD>$ representing the value $A * 2^{8*3} + B * 2^{8*2} + C * 2^{8*1} + D * 2^{8*0}$ and similarly another value $<EFGH>$
 
-Solution:
-- Combine equality check with fewer bits with boolean operations (a combination of method 1 and method 2)
-- For example, for 16-bit eq check
-  - Run two 8-bit eq check with method 1
-  - Use AND to connect them
+$<ABCD> == <EFGH>$ <=> $(A == E) AND (B == F) AND (C == G) AND (D == H) $
+
+In this way, we break one 32-bit equality check into four 8-bit equality checks and three AND operations. We solve both problems:
+- As only four mappings of length $2^8$ is required, the communication is still efficient.
+- As only three AND operations are involved (three consequent multiplications), the noise budget is still sufficient.
+
+> We select 8-bit equality check as it works well in most cases under our default HE parameters. In practice, one might also select a method-A building block with different bit widths to achieve the best trade-offs.
+
+Similarly, we can support equality checks for 16 bits, 64 bits and more. 
