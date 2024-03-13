@@ -5,7 +5,7 @@ In previous sections, we explained how we can use PIR-style retrieval to achieve
 - Consider a mapping sent by the client with 8-bit keys: mapping = Enc([v0, v1, ...]) (length: 256)
 
 Following the same procedure in method A, the server can compute
-- result = Enc([v[r0], v_[r1], ...])
+- result = Enc([v[r0], v[r1], ...])
 
 The operation can be summarize as applying elementwise mapping for the db vector. One can also think of the procedure as applying an arbitrary hidden function defined by the mapping to the original database. Under this view, one can construct many new interesting homomorphic operations in addition to PIR-style retrieval. For example,
 - calculating square: f([4, 2, 7, ...]) = Enc([16, 4, 49, ...])
