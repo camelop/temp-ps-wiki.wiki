@@ -187,13 +187,9 @@ Compared with method A, method B is easier to batch and requires less encrypted 
 
 ## Equality check for more bits
 
-Real-world queries often involves equality checks for more bits. However, both methods mentioned above becomes impractical when there are more bits to be checked. For example, for 32-bit equality check
-- For method A, the client needs to send $2^32$ encrypted values to represent the mapping, which is communication inefficient
-- For method B, the server needs to process $32$ sequential multiplications, which exceeds the noise budget for most sets of practical HE parameters
-
-
-
-
+Real-world queries often involves equality checks for more bits. However, both methods mentioned above becomes impractical when there are more bits to be checked. For example, for 32-bit equality check,
+- For method A, the client needs to send $2^{32}$ encrypted values to represent the mapping, which is communication inefficient.
+- For method B, the server needs to process $32$ sequential multiplications, which exceeds the noise budget for most sets of practical HE parameters.
  
 # :construction: below to be revised
 
