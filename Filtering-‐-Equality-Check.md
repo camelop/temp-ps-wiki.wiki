@@ -183,10 +183,18 @@ ind =   (1 + 2 * Enc(0) * 1 - Enc(0) - 1)  # match v0
 
 **The batched form** follows the same protocol procedure in a vectorized form.
 
-Compared with method A, method B is easier to batch and requires less encrypted values for the input. However, it requires more multiplication operations which is linear to the bit width of the targetting range value. 
+Compared with method A, method B is easier to batch and requires less encrypted values for the input. However, it requires more multiplication operations which is linear to the bit width of the targetting range value. As we will discuss next, such multiplications will result in huge noise under homomorphic operation, making equality check for more bits using method B impractical.
 
 ## Equality check for more bits
 
+Real-world queries often involves equality checks for more bits. However, both methods mentioned above becomes impractical when there are more bits to be checked. For example, for 32-bit equality check
+- For method A, the client needs to send $2^32$ encrypted values to represent the mapping, which is communication inefficient
+- For method B, the server needs to process $32$ sequential multiplications, which exceeds the noise budget for most sets of practical HE parameters
+
+
+
+
+ 
 # :construction: below to be revised
 
 For 16-bit and 32-bit equality check
