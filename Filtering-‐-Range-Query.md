@@ -14,7 +14,7 @@ The operation can be summarized as applying elementwise mapping for the db vecto
 
 > Note that the output (the mapping result) is not limited to 8 bits. In practice, the bit width of the output is determined by the HE parameters instead of the protocol.
 
-# 8-bit range query
+## 8-bit range query
 
 Elementwise mapping can be used to construct 8-bit range queries. In 8-bit equality check `where col_a = 2` we construct the mapping to have only one slot with value 1 and all the other slots with value 0. In comparison, here, for range query `where col_a < v`, we set the first `v` slots to be value 1 and all the other slots with value 0. For example, for a server database:
 
