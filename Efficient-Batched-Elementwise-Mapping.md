@@ -110,9 +110,9 @@ For a database size `n` and mapping length `m`, where `n` can be divided by `m`,
       - `mapping += Rotate(mapping, - n / 2)`
       - `mapping_rot_0 = mapping`
 2. **Apply rotations**
-    - For `i=1..n/m`, `mapping_rot_i = Rotate(mapping_rot_0, - i * n/m)`
+    - For `i=1..n/m`, `mapping_rot_i = Rotate(mapping_rot_0, - i)`
     - Note that in practice (for a single thread implementation), it is faster to always rotate the same (2-aligned) distance due because of the implementation of the rotation algorithm:
-      - `mapping_rot_i = Rotate(mapping_rot_[i-1], - 1 * n/m)`
+      - `mapping_rot_i = Rotate(mapping_rot_[i-1], - 1)`
 3. **Construct plaintext masks**
     - First, initialize a mask plaintext array `mask_0, mask_1, ..., mask_[n/m - 1]` to be full zero vectors with length `n`.
     - For each database record `r[i]`, consider its location `i` and value `r[i]`, we set
