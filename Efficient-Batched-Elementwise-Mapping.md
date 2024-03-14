@@ -172,7 +172,7 @@ The rotation caching not only saves the number of operations required for proces
 
 |Protocol|Addition|Rotation|Multiplication|
 |--|--|--|--|
-|Unoptimized|`k*n`|`k*n`|`k*n`|
+|Unoptimized|`k * n`|`k * n`|`k * n`|
 |Optimized  |`(1 + k) * log2(n/m) - k`|`m - 1`|`k * m`|
 
 - Actual cost assuming `n=2^14, m=2^8`, for a database with `2^20`, around 1 million records, `k=2^6`
