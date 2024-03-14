@@ -66,9 +66,9 @@ rid,col_a
 
 Note that similar to method B for 8-bit equality check, we can also construct comparator boolean circuit for 8-bit range queries. Because it has the same noise problem as in equality checks, here we omit the details.
 
-## Range query for more bits
+## Range query on more bits
 
-Supporting range queries for more bits is similar to supporting equality checks for more bits. The key idea is to combine 8-bit building blocks using boolean operations to construct equivalence. However, different from more-bit equality checks which uses 8-bit equality checks, more-bit range queries not only use 8-bit range queries but also 8-bit equality checks. Concretely, consider 16-bit range queries for the value |AB| where both A and B are 8-bit values and |AB| = $A \* 2^{8\*1} + B \* 2^{8\*0}$, and similarly another value |CD|. 
+Supporting range queries on more bits is similar to supporting equality checks for more bits. The key idea is to combine 8-bit building blocks using boolean operations to construct equivalence. However, different from more-bit equality checks which uses 8-bit equality checks, more-bit range queries not only use 8-bit range queries but also 8-bit equality checks. Concretely, consider 16-bit comparison between the value |AB| where both A and B are 8-bit values and |AB| = $A \* 2^{8\*1} + B \* 2^{8\*0}$, and similarly value |CD|. 
 
 ```
     |AB| < |CD|
@@ -83,6 +83,18 @@ Observe that the operations required are:
 - one "OR" operation
 - one "AND" operation
 
-Similarly, one can construct more complicated comparison circuits for range queries with more bits.
+Similarly, one can construct more complicated comparison circuits for range queries on more bits. Here we provide an example of 32-bit comparison |ABCD| < |FGHI|. Two values are defined similar to above.
 
-TODO: explain mapping reuse for 32-bit range queries.
+```
+    |ABCD| < |EFGH|
+<=> 
+    |A < E| OR
+    |A = E| AND
+    ( |B < F| OR
+      |B = F| AND
+      ( |C < G| OR
+        |C = G| AND |D < H|
+      )
+    )
+```
+
