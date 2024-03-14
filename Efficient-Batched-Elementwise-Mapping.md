@@ -1,4 +1,4 @@
-In earlier sections, we introduce our elementwise mapping protocol construction for equality checks and range queries. Here we first provide a short recap. Note that for the discussion of performance, we specify the batching size `n` (e.g. $2^14$ in practice) to be the same as the db size. In practice, `n` is often significantly larger than the mapping size, denoted as `m` here (e.g. $2^8$ for one 8-bit mapping), so the mapping ciphertext are often only partially occupied from a given offset.
+In earlier sections, we introduce our elementwise mapping protocol construction for equality checks and range queries. Here we first provide a short recap. Note that for the discussion of performance, we specify the batching size `n` (e.g. $2^{14}$ in practice) to be the same as the db size. In practice, `n` is often significantly larger than the mapping size, denoted as `m` here (e.g. $2^8$ for one 8-bit mapping), so the mapping ciphertext are often only partially occupied from a given offset.
 
 > Note: because the batching size is many times larger than the mapping size, in practice, to save communication cost, we can put multiple mappings into the same ciphertext, use offsets to index different regions, and use multiplications to mask out the required part.
 
@@ -28,6 +28,26 @@ For a database with 2^14 records, the required amount of multiplications and rot
 > Here again, we assume the database size to be the same as the batching size for the simplicity of the calculation. 
 
 ## Rotation caching
+
+Observe that all the rotations are applied to the masked mapping, because there only only `m` slots used in the mapping, there are only `m` different possible rotations rather than `n`. If we can preprocess to cache these different rotations and reuse them for different database record, we can reduce the required rotations from `n` to `m`. Also observe that, it is possible to apply masking for multiple records together in a batched way. Then, the number of multiplication operations is also reduced.
+
+Following the above idea, we describe one core optimized algorithm for efficient batched elementwise mapping in the PrivShare protocol. Reusing the above definitions for `db` in plaintext and `mapping` in ciphertext, the server takes the following steps:
+1. Expand the mapping 
+2. Apply rotations
+3. Construct plaintext masks
+4. Apply masks
+5. Sum across masked rotations
+
+### Prepare rotations (step 1 and 2)
+
+In the unoptimized protocol, only the first `m` values in `mapping` are masked then rotated to the required location.
+
+### Multi-record masking (step 3, 4, and 5)
+
+
+
+## Performance discussion
+
 
 # :construction: below to be revised
 
