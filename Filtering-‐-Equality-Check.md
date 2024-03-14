@@ -191,7 +191,7 @@ Real-world queries often involves equality checks for more bits. However, both m
 - For method A, the client needs to send $2^{32}$ encrypted values to represent the mapping, which is communication inefficient.
 - For method B, the server needs to process $32$ sequential multiplications, which exceeds the noise budget for most sets of practical HE parameters.
 
-The PrivShare protocol combines two methods to form a practical solution. The idea is to conduct multiple 8-bit equality checks in method A and use "AND" operations to combine them similar to method B. For example, for a 32-bit value |ABCD| representing the value $A \* 2^{8\*3} + B \* 2^{8\*2} + C \* 2^{8\*1} + D \* 2^{8\*0}$ and similarly another value |EFGH|
+The PrivShare protocol combines two methods to form a practical solution. The idea is to conduct multiple 8-bit equality checks in method A and use "AND" operations to combine them similar to method B. For example, for a 32-bit value |ABCD| representing the value $A \* 2^{8\*3} + B \* 2^{8\*2} + C \* 2^{8\*1} + D \* 2^{8\*0}$ where A,B,C,D are all 8-bit values, and similarly another value |EFGH|
 
 |ABCD| == |EFGH| \<=\> (A == E) AND (B == F) AND (C == G) AND (D == H)
 
