@@ -7,7 +7,7 @@ In previous sections, we explained how we can use PIR-style retrieval to achieve
 Following the same procedure in method A, the server can compute
 - result = Enc([v[r0], v[r1], ...])
 
-The operation can be summarize as applying elementwise mapping for the db vector. One can also think of the procedure as applying an arbitrary hidden function defined by the mapping to the original database. Under this view, one can construct many new interesting homomorphic operations in addition to PIR-style retrieval. For example,
+The operation can be summarized as applying elementwise mapping for the db vector. One can also think of the procedure as applying an arbitrary hidden function defined by the mapping to the original database. Under this view, one can construct many new interesting homomorphic operations in addition to PIR-style retrieval. For example,
 - square: f([4, 2, 7, ...]) = Enc([16, 4, 49, ...])
 - relu-like op, e.g. max(input, 10), where 10 is hidden: f([12, 5, 11]) = Enc([12, 10, 11, ...])
 - get bit width: f([4, 2, 7, ...]) = Enc([3, 2, 3, ...]) 
@@ -16,22 +16,73 @@ The operation can be summarize as applying elementwise mapping for the db vector
 
 # 8-bit range query
 
-TODO
+Elementwise mapping can be used to construct 8-bit range queries. In 8-bit equality check `where col_a = 2` we construct the mapping to have only one slot with value 1 and all the other slots with value 0. In comparison, here, for range query `where col_a < v`, we set the first `v` slots to be value 1 and all the other slots with value 0. For example, for a server database:
 
-# :construction: below to be revised
+```
+rid,col_a
+0,5
+1,0
+2,2
+3,0
+4,6 
+```
 
-## 8-bit Range query
+For query:
 
-- Discussion: similar to method 1 and method 2
+```
+where
+  col_a < 3
+```
+
+Assuming batching with n=256,
+
+|||
+|--|--|
+|Client sends|mapping = Enc([1,1,1,0,0,...])|
+
+> Note that we make `n` to be the same as the size of the value range for the simplicity of the discussion. For larger input value range, we need either larger `n` or use multiple ciphertexts to store it. Also, note that here our example shows the "less than" form. For "greater than" queries like col_x > v, similarly we can set mapping = Enc([0,0,0,...0,1,1,...,1]). For 8-bit queries like `col_x > l AND col_x < r`, we can use a single elementwise mapping without AND operation to process it with mapping in the form Enc([0,0,...,0,1,1,...,1,0,0,...,0]). Queries with closed range such as `where col_x <= v` can be rewritten as `where col_x < v + 1` considering the integer data type.
+
+The server applies the same procedure as in 8-bit equality check (method A). Here we only illustrate the example without repeating the protocol details.
+
+```
+(database, col_b omitted)
+rid,col_a
+0,5
+1,0
+2,2
+3,0
+4,6
+
+==|where col_a < 3|==>
+
+  (↓ mapping )       (↓ mask )             (↓ calculated offset )
+  Enc[1,1,1,0,...] * [0,0,0,0,0,1,0,0,...], 5-0 )
++ Enc[1,1,1,0,...] * [1,0,0,0,0,0,0,0,...], 0-1 )
++ Enc[1,1,1,0,...] * [0,0,1,0,0,0,0,0,...], 2-2 )
++ Enc[1,1,1,0,...] * [1,0,0,0,0,0,0,0,...], 0-3 )
++ Enc[1,1,1,0,...] * [0,0,0,0,0,0,1,0,...], 6-4 )
+= Enc([0,1,1,1,0,...])
+```
+
+Note that similar to method B for 8-bit equality check, we can also construct comparator boolean circuit for 8-bit range queries. Because it has the same noise problem as in equality checks, here we omit the details.
 
 ## Range query for more bits
 
-- Similar idea of combining method 1 and method 2, but the boolean combination is more complicated
+Supporting range queries for more bits is similar to supporting equality checks for more bits. The key idea is to combine 8-bit building blocks using boolean operations to construct equivalence. However, different from more-bit equality checks which uses 8-bit equality checks, more-bit range queries not only use 8-bit range queries but also 8-bit equality checks. Concretely, consider 16-bit range queries for the value |AB| where both A and B are 8-bit values and |AB| = $A \* 2^{8\*1} + B \* 2^{8\*0}$, and similarly another value |CD|. 
+
 ```
-AB > CD
+    |AB| < |CD|
 <=>
-A > C
-OR
-A = C AND B > D
+    A < C OR
+   (A = C AND B < D)
 ```
-- As a result, range queries for more bits involve both 8-bit eq checks and 8-bit range queries.
+
+Observe that the operations required are:
+- two 8-bit range queries
+- one 8-bit equality check
+- one "OR" operation
+- one "AND" operation
+
+Similarly, one can construct more complicated comparison circuits for range queries with more bits.
+
+TODO: explain mapping reuse for 32-bit range queries.
