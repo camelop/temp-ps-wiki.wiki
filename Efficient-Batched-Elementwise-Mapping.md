@@ -146,7 +146,7 @@ For the optimized protocol, consider each step:
 4. Apply masks
     - requires `m` plaintext-ciphertext multiplications
 5. Sum across masked rotations
-    - requires `log2(m) - 1` additions
+    - requires `m - 1` additions
 
 In summary, here we provide tables to compare the performance
 
@@ -155,14 +155,14 @@ In summary, here we provide tables to compare the performance
 |Protocol|Addition|Rotation|Multiplication|
 |--|--|--|--|
 |Unoptimized|`n`|`n`|`n`|
-|Optimized  |`log2(n) - 1`|`m - 1`|`m`|
+|Optimized  |`log2(n/m) + m - 1`|`m - 1`|`m`|
 
 - Actual cost assuming `n=2^14, m=2^8`
 
 |Protocol|Addition|Rotation|Multiplication|
 |--|-:|-:|-:|
 |Unoptimized|16,384|16,384|16,384|
-|Optimized  |13|255|256|
+|Optimized  |261|255|256|
 
 ## Saving across database chunks
 
@@ -173,13 +173,13 @@ The rotation caching not only saves the number of operations required for proces
 |Protocol|Addition|Rotation|Multiplication|
 |--|--|--|--|
 |Unoptimized|`k * n`|`k * n`|`k * n`|
-|Optimized  |`log2(n/m) + k * log2(m) - k`|`m - 1`|`k * m`|
+|Optimized  |`log2(n/m) + k * m - k`|`m - 1`|`k * m`|
 
 - Actual cost assuming `n=2^14, m=2^8`, for a database with `2^20`, around 1 million records, `k=2^6`
 
 |Protocol|Addition|Rotation|Multiplication|
 |--|-:|-:|-:|
 |Unoptimized|1,048,576|1,048,576|1,048,576|
-|Optimized  |454|255|16,384|
+|Optimized  |16,326|255|16,384|
 
 Consider in practice, the rotation operation often takes more time than the plaintext multiplication, the optimized protocol results in huge saving.
