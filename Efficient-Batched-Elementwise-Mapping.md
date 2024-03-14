@@ -161,5 +161,25 @@ In summary, here we provide tables to compare the performance
 
 |Protocol|Addition|Rotation|Multiplication|
 |--|-:|-:|-:|
-|Unoptimized|16384|16384|16384|
+|Unoptimized|16,384|16,384|16,384|
 |Optimized  |11|255|256|
+
+## Saving across database chunks
+
+The rotation caching not only saves the number of operations required for processing a single database chunk, but also provides significant benefits when database size is larger than the batching size. Consider a database size `db.size = k * n`, as discussed in earlier sections, to apply elementwise mapping to such a database, we need to first chunk the database then run protocol on each chunk. While for the basic protocol, the cost grows linearly with `k`, with rotation caching, the first two steps in the algorithm can be reused across different chunks as long as the mapping is the same, resulting in huge computation saving for large databases. To illustrate, here we provide a revised theoretical cost analysis along with a concrete example of database with 1 million records.
+
+- Theoretical cost for `k` database chunks
+
+|Protocol|Addition|Rotation|Multiplication|
+|--|--|--|--|
+|Unoptimized|`k*n`|`k*n`|`k*n`|
+|Optimized  |`(1 + k) * log2(n/m) - k`|`m - 1`|`k * m`|
+
+- Actual cost assuming `n=2^14, m=2^8`, for a database with `2^20`, around 1 million records, `k=2^6`
+
+|Protocol|Addition|Rotation|Multiplication|
+|--|-:|-:|-:|
+|Unoptimized|1,048,576|1,048,576|1,048,576|
+|Optimized  |326|255|16,384|
+
+Consider in practice, the rotation operation often takes more time than the plaintext multiplication, the optimized protocol results in huge saving.
