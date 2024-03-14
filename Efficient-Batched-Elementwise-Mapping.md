@@ -23,7 +23,7 @@ To achieve this, the server processes each database record following the protoco
 - Add it to the result ciphertext (initialize the result ciphertext to be encryption of all zeros)
   - `result += current`
 
-For a database with $2^14$ records, the required amount of multiplications and rotations is huge, resulting in slow computation. Specifically, it requires 2^14 multiplications, 2^14 rotations, and 2^14 additions.
+For a database with 2^14 records, the required amount of multiplications and rotations is huge, resulting in slow computation. Specifically, it requires 2^14 multiplications, 2^14 rotations, and 2^14 additions.
 
 > Here again, we assume the database size to be the same as the batching size for simplicity of the calculation. 
 
