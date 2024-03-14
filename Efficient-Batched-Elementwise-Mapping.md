@@ -25,7 +25,7 @@ To achieve this, the server processes each database record following the protoco
 
 For a database with 2^14 records, the required amount of multiplications and rotations is huge, resulting in slow computation. Specifically, it requires 2^14 multiplications, 2^14 rotations, and 2^14 additions.
 
-> Here again, we assume the database size to be the same as the batching size for simplicity of the calculation. 
+> Here again, we assume the database size to be the same as the batching size for the simplicity of the calculation. 
 
 ## Rotation caching
 
