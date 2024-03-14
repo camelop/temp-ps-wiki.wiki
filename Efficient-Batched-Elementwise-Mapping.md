@@ -38,7 +38,11 @@ Following the above idea, we describe one core optimized algorithm for efficient
 4. Apply masks
 5. Sum across masked rotations
 
-In the unoptimized protocol, only the first `m` values in `mapping` are masked then rotated to the required location. By expanding the mapping to occupy the full ciphertext (assuming `n` can be divided by `m`) and prepare all `m` possible rotations, we can cache all required mapping forms. Then no rotations is further required for positioning any required mapping value to any required ciphertext location.
+In the unoptimized protocol, only the first `m` values in `mapping` are masked then rotated to the required location. 
+- In step 1 and 2, by expanding the mapping to occupy the full ciphertext (assuming `n` can be divided by `m`) and prepare all `m` possible rotations, we can cache all required mapping forms. Then no rotations is further required for positioning any required mapping value to any required ciphertext location.
+- In step 3, 4, and 5, we construct proper masks to select useful slots from the rotations, multiply to apply the masks, and sum the masked rotations to get the final results.
+
+Next, we start with examples to provide intuitions, then decribe the algorithm details.
 
 ### Examples
 
@@ -94,7 +98,38 @@ mapping_rot_3 = Enc([9, 0, 1, 4, 9, 0, 1, 4, 9, 0, 1, 4, 9, 0, 1, 4])
 
 ### Algorithm
 
+For a database size `n` and mapping length `m`, where `n` can be divided by `m`, assume that the mapping occupies the first `m` slots in the ciphertext, and assume both `n` and `m` takes the form of `2^i` for simplicity:
 
+1. Expand the mapping
+  - `mapping_rot_0 = SUM i=0..(n/m) Rotate(mapping, -i * m)`
+  - Note that in practice, it is faster to calculate this sum via folding, reducing the number of required addition operations to `log2(n/m)`:
+    - `mapping += Rotate(mapping, - n/m)`
+    - `mapping += Rotate(mapping, - 2 * n/m)`
+    - `mapping += Rotate(mapping, - 4 * n/m)`
+    - ...
+    - `mapping += Rotate(mapping, - n / 2)`
+    - `mapping_rot_0 = mapping`
+2. Apply rotations
+  - For `i=1..n/m`, `mapping_rot_i = Rotate(mapping_rot_0, - i * n/m)`
+  - Note that in practice (for a single thread implementation), it is faster to always rotate the same (2-aligned) distance due because of the implementation of the rotation algorithm:
+    - `mapping_rot_i = Rotate(mapping_rot_[i-1], - 1 * n/m)`
+3. Construct plaintext masks
+  - First, initialize a mask plaintext array `mask_0, mask_1, ..., mask_[n/m - 1]` to be full zero vectors with length `n`.
+  - For each database record `r[i]`, consider its location `i` and value `r[i]`, we set
+    - `mask_[ (r[i] - i) % m ][i] = 1`
+  - After iterating through all database records, we have finished constructing proper masks to get all mapping results.
+4. Apply masks
+  - For `i=0..n/m`, `mapping_rot_i * = mask_i`
+5. Sum across masked rotations
+  - Calculate `result = SUM i=0..(n/m) mapping_rot_i`
+  - In practice, balanced sum is helpful in saving noise budget, so instead of adding up all rotations sequentially, it is better to first get the sum of each two mappings, then each four, so on and so forth. 
+    -  For `i=0..n/m/2`, `mapping_rot_[i*2] += mapping_rot_[i*2 + 1]`
+    -  For `i=0..n/m/4`, `mapping_rot_[i*4] += mapping_rot_[i*4 + 2]`
+    -  For `i=0..n/m/8`, `mapping_rot_[i*8] += mapping_rot_[i*8 + 4]`
+    -  ...
+    -  For `i=0..2`, `mapping_rot_[i*n/2] += mapping_rot_[i*n/2 + n/4]`
+    -  `mapping_rot_0 += mapping_rot_[n/2]`
+    -  `result = mapping_rot_0`
 
 ## Performance discussion
 
