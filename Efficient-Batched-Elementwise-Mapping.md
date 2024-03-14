@@ -23,7 +23,7 @@ To achieve this, the server processes each database record following the protoco
 - Add it to the result ciphertext (initialize the result ciphertext to be encryption of all zeros)
   - `result += current`
 
-For a database with 2^14 records, the required amount of multiplications and rotations is huge, resulting in slow computation. Specifically, it requires 2^14 multiplications, 2^14 rotations, and 2^14 additions.
+For a database with 2^14 records, the required amount of multiplications and rotations is huge, resulting in slow computation. Specifically, it requires 2^14 multiplications, 2^14 rotations, and 2^14 - 1 additions.
 
 > Here again, we assume the database size to be the same as the batching size for the simplicity of the calculation. 
 
@@ -154,14 +154,14 @@ In summary, here we provide tables to compare the performance
 
 |Protocol|Addition|Rotation|Multiplication|
 |--|--|--|--|
-|Unoptimized|`n`|`n`|`n`|
+|Unoptimized|`n - 1`|`n`|`n`|
 |Optimized  |`log2(n/m) + m - 1`|`m - 1`|`m`|
 
 - Actual cost assuming `n=2^14, m=2^8`
 
 |Protocol|Addition|Rotation|Multiplication|
 |--|-:|-:|-:|
-|Unoptimized|16,384|16,384|16,384|
+|Unoptimized|16,383|16,384|16,384|
 |Optimized  |261|255|256|
 
 ## Saving across database chunks
@@ -172,14 +172,14 @@ The rotation caching not only saves the number of operations required for proces
 
 |Protocol|Addition|Rotation|Multiplication|
 |--|--|--|--|
-|Unoptimized|`k * n`|`k * n`|`k * n`|
+|Unoptimized|`k * n - k`|`k * n`|`k * n`|
 |Optimized  |`log2(n/m) + k * m - k`|`m - 1`|`k * m`|
 
 - Actual cost assuming `n=2^14, m=2^8`, for a database with `2^20`, around 1 million records, `k=2^6`
 
 |Protocol|Addition|Rotation|Multiplication|
 |--|-:|-:|-:|
-|Unoptimized|1,048,576|1,048,576|1,048,576|
+|Unoptimized|1,048,512|1,048,576|1,048,576|
 |Optimized  |16,326|255|16,384|
 
 Consider in practice, the rotation operation often takes more time than the plaintext multiplication, the optimized protocol results in huge saving.
