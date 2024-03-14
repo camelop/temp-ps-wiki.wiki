@@ -29,7 +29,7 @@ rid,col_a
 
 For query:
 
-```
+```sql
 where
   col_a < 3
 ```
