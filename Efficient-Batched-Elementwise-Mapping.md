@@ -100,7 +100,7 @@ mapping_rot_3 = Enc([9, 0, 1, 4, 9, 0, 1, 4, 9, 0, 1, 4, 9, 0, 1, 4])
 
 For a database size `n` and mapping length `m`, where `n` can be divided by `m`, assume that the mapping occupies the first `m` slots in the ciphertext, and assume both `n` and `m` takes the form of `2^i` for simplicity:
 
-1. Expand the mapping
+1. **Expand the mapping**
   - `mapping_rot_0 = SUM i=0..(n/m) Rotate(mapping, -i * m)`
   - Note that in practice, it is faster to calculate this sum via folding, reducing the number of required addition operations to `log2(n/m)`:
     - `mapping += Rotate(mapping, - n/m)`
@@ -109,18 +109,18 @@ For a database size `n` and mapping length `m`, where `n` can be divided by `m`,
     - ...
     - `mapping += Rotate(mapping, - n / 2)`
     - `mapping_rot_0 = mapping`
-2. Apply rotations
+2. **Apply rotations**
   - For `i=1..n/m`, `mapping_rot_i = Rotate(mapping_rot_0, - i * n/m)`
   - Note that in practice (for a single thread implementation), it is faster to always rotate the same (2-aligned) distance due because of the implementation of the rotation algorithm:
     - `mapping_rot_i = Rotate(mapping_rot_[i-1], - 1 * n/m)`
-3. Construct plaintext masks
+3. **Construct plaintext masks**
   - First, initialize a mask plaintext array `mask_0, mask_1, ..., mask_[n/m - 1]` to be full zero vectors with length `n`.
   - For each database record `r[i]`, consider its location `i` and value `r[i]`, we set
     - `mask_[ (r[i] - i) % m ][i] = 1`
   - After iterating through all database records, we have finished constructing proper masks to get all mapping results.
-4. Apply masks
+4. **Apply masks**
   - For `i=0..n/m`, `mapping_rot_i * = mask_i`
-5. Sum across masked rotations
+5. **Sum across masked rotations**
   - Calculate `result = SUM i=0..(n/m) mapping_rot_i`
   - In practice, balanced sum is helpful in saving noise budget, so instead of adding up all rotations sequentially, it is better to first get the sum of each two mappings, then each four, so on and so forth. 
     -  For `i=0..n/m/2`, `mapping_rot_[i*2] += mapping_rot_[i*2 + 1]`
@@ -133,13 +133,33 @@ For a database size `n` and mapping length `m`, where `n` can be divided by `m`,
 
 ## Performance discussion
 
+For the unoptimized protocol, we discussed earlier that for 8-bit elementwise with `n` = 2^14, `m` = 2^8, the server needs to process 
+- 2^14 multiplications, 2^14 rotations, and 2^14 additions. 
 
-# :construction: below to be revised
+For the optimized protocol, consider each step:
+1. Expand the mapping 
+  - requires `log2(n/m)` additions
+2. Apply rotations
+  - requires `m - 1` rotations
+3. Construct plaintext masks
+  - only plaintext operations are required, thus almost no cost
+4. Apply masks
+  - requires `m` plaintext-ciphertext multiplications
+5. Sum across masked rotations
+  - requires `log2(n/m) - 1` additions
 
-- Recap the simple protocols for filtering
-- Give performance estimations under $n=14$ for $db.size=2^{14}$
-- New algorithm:
-  - Prepare the rotations first
-    - Don't forget to mention cross-chunk caching opt
-  - Carefully construct the plaintext "picker"
-  - Result: constant rotation number (instead of linear to the db size)
+In summary, here we provide tables to compare the performance
+
+- Theoretical cost
+
+|Protocol|Addition|Rotation|Multiplication|
+|--|--|--|--|
+|Unoptimized|`n`|`n`|`n`|
+|Optimized  |`2 * log2(n/m) - 1`|`m - 1`|`m`|
+
+- Actual cost assuming `n=2^14, m=2^8`
+
+|Protocol|Addition|Rotation|Multiplication|
+|--|-:|-:|-:|
+|Unoptimized|16384|16384|16384|
+|Optimized  |11|255|256|
