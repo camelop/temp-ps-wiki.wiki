@@ -10,7 +10,7 @@
   - [Query and Preprocessing](./Query-and-Preprocessing)
   - [Protocol Outline](./Protocol-Outline)
   - [Filtering - Equality Check](./Filtering-‐-Equality-Check)
-  - :construction: [Filtering - Range Query](./Filtering-‐-Range-Query)
+  - [Filtering - Range Query](./Filtering-‐-Range-Query)
   - :construction: [Aggregating](./Aggregating)
   - :construction: [Full Query Support](./Full-Query-Support)
 - Core Protocol Optimizations
