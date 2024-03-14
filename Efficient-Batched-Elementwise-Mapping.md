@@ -110,25 +110,25 @@ For a database size `n` and mapping length `m`, where `n` can be divided by `m`,
       - `mapping += Rotate(mapping, - n / 2)`
       - `mapping_rot_0 = mapping`
 2. **Apply rotations**
-    - For `i=1..n/m`, `mapping_rot_i = Rotate(mapping_rot_0, - i)`
+    - For `i=1..m`, `mapping_rot_i = Rotate(mapping_rot_0, -i)`
     - Note that in practice (for a single thread implementation), it is faster to always rotate the same (2-aligned) distance due because of the implementation of the rotation algorithm:
-      - `mapping_rot_i = Rotate(mapping_rot_[i-1], - 1)`
+      - `mapping_rot_i = Rotate(mapping_rot_[i-1], -1)`
 3. **Construct plaintext masks**
-    - First, initialize a mask plaintext array `mask_0, mask_1, ..., mask_[n/m - 1]` to be full zero vectors with length `n`.
+    - First, initialize a mask plaintext array `mask_0, mask_1, ..., mask_[m-1]` to be full zero vectors with length `n`.
     - For each database record `r[i]`, consider its location `i` and value `r[i]`, we set
       - `mask_[ (r[i] - i) % m ][i] = 1`
     - After iterating through all database records, we have finished constructing proper masks to get all mapping results.
 4. **Apply masks**
-    - For `i=0..n/m`, `mapping_rot_i * = mask_i`
+    - For `i=0..m`, `mapping_rot_i * = mask_i`
 5. **Sum across masked rotations**
-    - Calculate `result = SUM i=0..(n/m) mapping_rot_i`
+    - Calculate `result = SUM i=0..m mapping_rot_i`
     - In practice, balanced sum is helpful in saving noise budget, so instead of adding up all rotations sequentially, it is better to first get the sum of each two mappings, then each four, so on and so forth. 
-      -  For `i=0..n/m/2`, `mapping_rot_[i*2] += mapping_rot_[i*2 + 1]`
-      -  For `i=0..n/m/4`, `mapping_rot_[i*4] += mapping_rot_[i*4 + 2]`
-      -  For `i=0..n/m/8`, `mapping_rot_[i*8] += mapping_rot_[i*8 + 4]`
+      -  For `i=0..m/2`, `mapping_rot_[i*2] += mapping_rot_[i*2 + 1]`
+      -  For `i=0..m/4`, `mapping_rot_[i*4] += mapping_rot_[i*4 + 2]`
+      -  For `i=0..m/8`, `mapping_rot_[i*8] += mapping_rot_[i*8 + 4]`
       -  ...
-      -  For `i=0..2`, `mapping_rot_[i*n/2] += mapping_rot_[i*n/2 + n/4]`
-      -  `mapping_rot_0 += mapping_rot_[n/2]`
+      -  For `i=0..2`, `mapping_rot_[i*m/2] += mapping_rot_[i*m/2 + m/4]`
+      -  `mapping_rot_0 += mapping_rot_[m/2]`
       -  `result = mapping_rot_0`
 
 ## Performance discussion
@@ -146,7 +146,7 @@ For the optimized protocol, consider each step:
 4. Apply masks
     - requires `m` plaintext-ciphertext multiplications
 5. Sum across masked rotations
-    - requires `log2(n/m) - 1` additions
+    - requires `log2(m) - 1` additions
 
 In summary, here we provide tables to compare the performance
 
@@ -155,14 +155,14 @@ In summary, here we provide tables to compare the performance
 |Protocol|Addition|Rotation|Multiplication|
 |--|--|--|--|
 |Unoptimized|`n`|`n`|`n`|
-|Optimized  |`2 * log2(n/m) - 1`|`m - 1`|`m`|
+|Optimized  |`log2(n) - 1`|`m - 1`|`m`|
 
 - Actual cost assuming `n=2^14, m=2^8`
 
 |Protocol|Addition|Rotation|Multiplication|
 |--|-:|-:|-:|
 |Unoptimized|16,384|16,384|16,384|
-|Optimized  |11|255|256|
+|Optimized  |13|255|256|
 
 ## Saving across database chunks
 
@@ -173,13 +173,13 @@ The rotation caching not only saves the number of operations required for proces
 |Protocol|Addition|Rotation|Multiplication|
 |--|--|--|--|
 |Unoptimized|`k * n`|`k * n`|`k * n`|
-|Optimized  |`(1 + k) * log2(n/m) - k`|`m - 1`|`k * m`|
+|Optimized  |`log2(n/m) + k * log2(m) - k`|`m - 1`|`k * m`|
 
 - Actual cost assuming `n=2^14, m=2^8`, for a database with `2^20`, around 1 million records, `k=2^6`
 
 |Protocol|Addition|Rotation|Multiplication|
 |--|-:|-:|-:|
 |Unoptimized|1,048,576|1,048,576|1,048,576|
-|Optimized  |326|255|16,384|
+|Optimized  |454|255|16,384|
 
 Consider in practice, the rotation operation often takes more time than the plaintext multiplication, the optimized protocol results in huge saving.
