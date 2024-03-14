@@ -134,7 +134,7 @@ For a database size `n` and mapping length `m`, where `n` can be divided by `m`,
 ## Performance discussion
 
 For the unoptimized protocol, we discussed earlier that for 8-bit elementwise with `n` = 2^14, `m` = 2^8, the server needs to process 
-- 2^14 multiplications, 2^14 rotations, and 2^14 additions. 
+- 2^14 multiplications, 2^14 rotations, and 2^14 - 1 additions. 
 
 For the optimized protocol, consider each step:
 1. Expand the mapping 
