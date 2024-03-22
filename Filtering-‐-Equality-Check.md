@@ -48,7 +48,7 @@ Which matches our required result. Note that the same procedure also applies to 
 
 ## 8-bit equality check
 
-One most common query predicate is euqality check. In general, it takes the following form:
+One most common query predicate is equality check. In general, it takes the following form:
 
 ```sql
 where
