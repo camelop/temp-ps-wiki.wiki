@@ -1,5 +1,11 @@
 Homomorphic encryption (HE) is the major cryptographic tool used to process private queries in PrivShare. Because our solution requires multiplicative homomorphism, we choose the [SEAL variant](https://www.microsoft.com/en-us/research/uploads/prod/2017/11/sealmanual-2-3-1.pdf) of the BFV scheme (see [[1]](https://eprint.iacr.org/2016/510), [[2]](https://eprint.iacr.org/2012/144)), which depends on the hardness of Ring Learning with Errors (RLWE). To efficiently process multiple database records simultaneously in a SIMD manner, we also leverage [the CRT Batching technique](http://sealcrypto.org/) that packs a matrix of integers into a single ciphertext. 
 
+[TG: Your argument on why SEAL is used is not convincing. Multiplicative homomorphism is also provided by El Gamal encryption. Also, it is not clear at this point in your description what processing multiple database records simultaneously means.
+
+An alternative may be to just say that a) you will need both additions and (at least limited number of) multiplications, and that BFV provides that, and b) RLWE based schemes such as BFV are much more efficient that traditional number theoretic schemes. So you want to use them. You can also mention that these are quantum secure.
+
+We can come back to this later. Not important right now.]
+
 Next, we explain the functionalities provided by the scheme. The basic BFV scheme takes polynomials of limited degrees as its plaintext space. Since all the polynomials in our protocol use the encoding of CRT Batching, we assume all data takes the form of vectors during the homomorphic operations to simplify the discussion. Under this view, we organize the definition of the BFV scheme as follows.
 
 > Quick note: In SEAL, the encoded polynomials actually represent $2 \times (n/2)$ matrices. Here we treat them as vectors of size $n$ to simplify the discussion.
