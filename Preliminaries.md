@@ -12,7 +12,7 @@ Next, we explain the functionalities provided by the scheme. The basic BFV schem
 
 Let $\lambda$ be the security parameter and let $n$ be the size of the vector. The BFV scheme includes the following algorithms:
 
-- **KeyGen**$(\lambda) \rightarrow (pk(pk+gk+ek), sk)$: takes the security parameter $\lambda$ and generates a public key $pk$, a secret key $sk$, evaluation keys $ek$ for relinearizations, and Galois keys $gk$ for rotations. For simplicity, we use $pk$ to refer to the combination of $(pk, gk, ek)$ from now on.
+- **KeyGen**$(\lambda) \rightarrow (pk(pk+gk+ek), sk)$: takes the security parameter $\lambda$ and generates a public key $pk$, a secret key $sk$, evaluation keys $ek$ for relinearizations, and Galois keys $gk$ for rotations. For simplicity, we use $pk$ to refer to the combination of $(pk, gk, ek)$ from now on. [TG: Would it be better to call rotation keys as rk?]
 - **Encrypt**$(pk, m) \rightarrow ct$: takes the security parameter $\lambda$ and a plaintext $m$ representing a vector of size $n$, computes the ciphertext $ct$.
 - **Decrypt**$(sk, ct) \rightarrow m$: takes the secret key $sk$ and the ciphertext $ct$, recovers the plaintext $m$.
 - **Negate**$(pk, ct_0) \rightarrow ct_1$: takes a ciphertext $ct_0$ and returns $ct_1$ that satisfies $\text{Decrypt}(sk, ct_1) = - \text{Decrypt}(sk, ct_0)$.
