@@ -47,4 +47,6 @@ To extend PIR to aggregation query processing, which is the target of PrivShare,
 - Different from indexing, filtering requires designs to process equality checks, range queries, and boolean combinations between multiple predicates. As the client does not have information about the database, it can only send information related to query parameters, thus the server requires more complicated homomorphic operations. 
 - For aggregation, compared with retrieval, considering the modular addition, which results in the limited value bit number in CRT-batched ciphertext, getting precise results requires overflow prevention.
 
+[TG: I did not understand what limited value bit number means.]
+
 Next, we explain the PrivShare designs in these two aspects in detail.
