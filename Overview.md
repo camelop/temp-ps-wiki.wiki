@@ -30,3 +30,5 @@ The statistics in the query result are determined by the range of dates being as
 
 Without asking the client to download the whole database, a private query processing protocol allows the server to process the query without knowing the actual values of the query parameters, and without knowing the final query result. 
 Concretely, in PrivShare, the client sends the query parameters in an encrypted form and receives the response from the server which is the query result encrypted by the key from the client. Because the server does not have the key, it cannot learn any information related to the query parameter.
+
+[TG: It will be good to add a discussion of any strawman solutions that don't work. For example, to a lay reader, it will be helpful to clarify that hiding (`date '1998-09-01'`) is not just hiding what is filtered out. But the aggregations also have to be hidden. Cannot even reveal to the database server the result of the aggregation. So the entire pipeline has to be hidden.]
