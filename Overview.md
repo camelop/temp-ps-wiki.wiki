@@ -28,7 +28,22 @@ order by
 
 The statistics in the query result are determined by the range of dates being asked. In a private investigation, a client may want to hide the range information from the query parameter (`date '1998-09-01'`) while still being able to get the result.
 
-Without asking the client to download the whole database, a private query processing protocol allows the server to process the query without knowing the actual values of the query parameters, and without knowing the final query result. 
-Concretely, in PrivShare, the client sends the query parameters in an encrypted form and receives the response from the server which is the query result encrypted by the key from the client. Because the server does not have the key, it cannot learn any information related to the query parameter.
+Without asking the client to download the whole database, a private query processing protocol allows the server to process the query without knowing the actual values of the query parameters.
+Note that, hiding the query parameter requires the server to have no access to any information derived from the query parameter, including
+- which set of records matches the query predicate, what is being filtered
+- any intermediate results during the aggregation procedure, and
+- the final query result.
 
-[TG: It will be good to add a discussion of any strawman solutions that don't work. For example, to a lay reader, it will be helpful to clarify that hiding (`date '1998-09-01'`) is not just hiding what is filtered out. But the aggregations also have to be hidden. Cannot even reveal to the database server the result of the aggregation. So the entire pipeline has to be hidden.]
+The server needs to finish the complete processing pipeline of the query without any information derived from that query parameter. How to hide the entire pipeline with cryptography becomes the key challenge.
+
+Concretely, in PrivShare, it is done by using homomorphic encryption. 
+- The client sends the query parameters in an encrypted form. 
+- The server processes the query under homomorphic encryption and sends the results. 
+- Then the client receives the response which is the query result encrypted by the key from the client. 
+
+Because the server does not have the key, it cannot learn any information related to the query parameter.
+
+---
+
+- [x] :apple: [TG: It will be good to add a discussion of any strawman solutions that don't work. For example, to a lay reader, it will be helpful to clarify that hiding (`date '1998-09-01'`) is not just hiding what is filtered out. But the aggregations also have to be hidden. Cannot even reveal to the database server the result of the aggregation. So the entire pipeline has to be hidden.]
+  - [XY: clarification added]
