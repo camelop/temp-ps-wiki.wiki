@@ -216,3 +216,5 @@ In this way, we break one 32-bit equality check into four 8-bit equality checks 
 > We select 8-bit equality check as it works well in most cases under our default HE parameters. In practice, one might also select a method-A building block with different bit widths to achieve the best trade-offs.
 
 Similarly, we can support equality checks for 16 bits, 64 bits and more. 
+
+[TG: Let's show a concrete example of this hybrid method. The reason I'm asking is that you never discussed the batched version of Method B. A concrete example will help make things very precise.]
