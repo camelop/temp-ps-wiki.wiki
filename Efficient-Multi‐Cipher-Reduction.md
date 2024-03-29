@@ -10,7 +10,7 @@ Concretely, assume for input we have `n = 2^s` ciphertexts, each encrypts a vect
 As a direct approach, to get the sum of a single input ciphertext `\Sigma V_i`, the following algorithm requires `t` rotations and `t` additions. The resulting ciphertext encrypts a vector `V_i'` where each slot in `V_i'` is equal to the required sum. Processing `n` such ciphertexts requires `n * t` rotations and `n * t` additions in total. Then to merge multiple ciphertexts into one, the algorithm below requires `n` plaintext-ciphertext multiplications for masking and `n` additions. Combined together, the direct approach requires `n` plaintext-ciphertext multiplications, `n * t` rotations, and `n * (t + 1)` additions.
 
 The sum algorithm:
-```
+```rust
 input -> x
 for i in 0..t:
     x += rotate(x, 2^i)
@@ -18,7 +18,7 @@ output -> x
 ```
 
 The merge algorithm:
-```
+```rust
 input -> (list) xs
 ans = 0
 for i in 0..xs.size():
@@ -34,7 +34,7 @@ output -> ans
 However, while it is natural to separate two steps, there is a significant waste of computation during the self-addition of the single ciphertext in the first step. Particularly, during the `i'th` iteration of the loop, the addition between `2^(t-i-1)` values inside the ciphertext are actually repeated `2^i` times. To avoid such waste, we propose a new algorithm combining two steps together to reduce the overall computation cost.
 
 Our new algorithm:
-```
+```rust
 input -> (list) xs
 for i in 0..t:
     for j in 0..xs.size():
@@ -82,9 +82,9 @@ Omitting the common factor `n`, this suggest a saving of about 80%.
 
 Here we also provide an example to demonstrate the use of the new algorithm.
 
-> `x` denotes values that are not important.
+> `x` in the demo denotes values that are not important.
 
-```
+```rust
 [11 12 13 14]
 [21 22 23 24]
 [31 32 33 34]
