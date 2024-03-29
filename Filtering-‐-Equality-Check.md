@@ -44,7 +44,12 @@ To apply in our example, we have:
 = [0,1,0,1,0]
 ```
 
-Which matches our required result. Note that the same procedure also applies to the homormophically encrypted indicator vectors. 
+Which matches our required result. Note that the same procedure also applies to the homomorphically encrypted indicator vectors. 
+
+Note that, in the "OR" operation, if we know in advance that both terms will not be true simultaneously, we can omit the `a * b` term. This normally happens when processing predicates like `x = 42 OR x > 42`, `x < 16 OR x > 32`.
+
+- OR: OR(a, b) = a + b
+  - If we know a * b = 0
 
 ## 8-bit equality check
 
