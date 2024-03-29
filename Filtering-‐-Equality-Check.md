@@ -197,6 +197,8 @@ ind =   (1 + 2 * Enc(0) * 1 - Enc(0) - 1)  # match v0
 
 Compared with method A, method B is easier to batch and requires less encrypted values for the input. However, it requires more multiplication operations which is linear to the bit width of the targetting range value. As we will discuss next, such multiplications will result in huge noise under homomorphic operation, making equality check for more bits using method B impractical.
 
+[TG: So do we ever use method B? Or, is this being discussed just as an alternative someone may think of?]
+
 ## Equality check for more bits
 
 Real-world queries often involves equality checks for more bits. However, both methods mentioned above becomes impractical when there are more bits to be checked. For example, for 32-bit equality check,
