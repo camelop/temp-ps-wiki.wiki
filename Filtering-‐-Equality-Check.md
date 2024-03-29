@@ -154,6 +154,13 @@ Note that there is a simple optimization to this direct method, which saves one 
 
 One problem of this approach is that, the number of required operations is linear to the size of the database. In later sections, we will see how we can further optimize the protocol to reduce the operation number.
 
+[TG: It will be good right here if you can explain how the case of the number of records being greater than the number of slots in a ciphertext is handled. Maybe with a concrete example. Assume maybe that number of records is double the number of slots.
+
+Also, what if the number of records is not an exactly multiple of the number of slots.
+
+Will be great to show how these cases are handled with examples.
+]
+
 ### Method B: Bitwise circuit
 
 Instead of checking equality by "indexing"/"mapping", it is also possible to decompose the task to check each of the 8 bits. Specifically, for checking `where col_x = v`, we can write `v` in the binary representation as `v=v0 * 2^0 + v1 * 2^1 + ... + v7 * 2^7`, where `v0..v7` are binary values. Then for each record, we conduct bitwise checking as `EQ(a, b) = 1 + 2 * a * b - a - b`, then combine the result with boolean "AND" operation as mentioned above.
