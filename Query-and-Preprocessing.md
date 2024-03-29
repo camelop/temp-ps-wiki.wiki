@@ -32,7 +32,25 @@ l_quantity,l_shipdate
 ...
 ```
 
-Note that, for the efficiency of the query, we need to carefully consider the data type for each column. Following the definition of TPC-H, `l_quantity` is a 42-bit decimal, and `l_shipdate` is in a certain range that can be expressed within 16-bits. For simplicity, we can convert the values in the column into unsigned integers with the corresponding bit length. [TG: Is this conversion needed for our system? Or, is this conversion already done by TPC-H?] For decimals, we multiply them by 100 and add a large number (e.g. `9999999999.99 * 100`) to make sure it is positive, for dates, we convert them into the day number counting from the starting date in the range. [TG: Again, are these conversions done by us? Also, a) The large number has to be subtracted out, right?, b) what if the starting date changes? Or, are we assuming append only?] The conversion result looks like the following:
+Note that, for the efficiency of the query, we need to carefully consider the data type for each column. Following the definition of TPC-H, `l_quantity` is a 42-bit decimal, and `l_shipdate` is in a certain range that can be expressed within 16-bits. For simplicity when processed under homomorphic encryption, in PrivShare, we can convert the values in the column into unsigned integers with the corresponding bit length. 
+
+---
+
+- [x] :apple: [TG: Is this conversion needed for our system? Or, is this conversion already done by TPC-H?] 
+  - [XY: needed by our system, clarified in the text]
+
+---
+
+For decimals, in PrivShare, we multiply them by 100 and add a large number (e.g. `9999999999.99 * 100`) to make sure it is positive, for dates, we convert them into the day number counting from the earliest possible date. Following the TPC-H requirement, we cover 14 consecutive years from `1990-01-01`. 
+
+---
+
+- [x] :apple: [TG: Again, are these conversions done by us? Also, a) The large number has to be subtracted out, right?, b) what if the starting date changes? Or, are we assuming append only?] 
+  - [XY: yes by us, clarified in the text. a) yes, we need to subtract it out afterward, I will mention this in later aggregation sections. b) TPC-H requires a 14 year coverage, and we are following that standard. Clarified in the text. Also, in practice, there is the option to cover more dates with more bits.]
+
+---
+
+The conversion result looks like the following:
 
 ```csv
 l_quantity_int,l_shipdate_int
