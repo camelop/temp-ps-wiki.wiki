@@ -11,7 +11,7 @@
   - [Protocol Outline](./Protocol-Outline)
   - [Filtering - Equality Check](./Filtering-‐-Equality-Check)
   - [Filtering - Range Query](./Filtering-‐-Range-Query)
-  - :construction: [Aggregating](./Aggregating)
+  - [Aggregating](./Aggregating)
   - :construction: [Full Query Support](./Full-Query-Support)
 - Core Protocol Optimizations
   - [Efficient Batched Elementwise Mapping](./Efficient-Batched-Elementwise-Mapping)
