@@ -2,7 +2,7 @@ The PrivShare aggregation protocol obliviously filters the database record by co
 
 ## Boolean combination of the indicators
 
-We first introduce the idea to process boolean combinations on encrypted indicator vectors for the same set up records. 
+We first introduce the idea of processing boolean combinations on encrypted indicator vectors for the same set up records. 
 
 To explain with an example, say we have 5 records with increasing ids:
 
@@ -27,7 +27,7 @@ where
 - Considering `p1: col_a > 5`, we have an indicator vector $[0,0,0,0,1]$.
 - Considering `p2: col_b < 4`, we have an indicator vector $[1,1,0,1,0]$.
 
-The goal is to compute which records are selected in the end. In this example, the result is records with id=1 and id=3, or in the indicator vector form $[0,1,0,1,0]$.
+The goal is to compute which records are selected in the end. In this example, the results are records with id=1 and id=3, or in the indicator vector form $[0,1,0,1,0]$.
 
 To achieve this, we can apply elementwise homomorphic arithmetic to express these boolean operations, specifically:
 
@@ -35,7 +35,7 @@ To achieve this, we can apply elementwise homomorphic arithmetic to express thes
 - AND: ciphertext multiplication AND(a, b) = a * b
 - OR: OR(a, b) = NOT(AND(NOT(a), NOT(b))) = a + b - a * b
 
-To apply in our example, we have:
+To apply our example, we have:
 
 ```
   AND(OR(p0,p1),p2)
@@ -53,14 +53,14 @@ Note that, in the "OR" operation, if we know in advance that both terms will not
 
 ## 8-bit equality check
 
-One most common query predicate is equality check. In general, it takes the following form:
+One most common query predicates is the equality check. In general, it takes the following form:
 
 ```sql
 where
    col_x = v
 ```
 
-Note that, for `col_x` with different data types, the difficulty of processing it homomorphically is also different. Here we first discuss the simple case, where `col_x` is an 8-bit unsigned integer. Specifically, we discuss two general type of methods as baselines. As we will see later, to efficiently process equality checks with more bits, we need to combine the core idea of these two methods.
+Note that, for `col_x` with different data types, the difficulty of processing it homomorphically is also different. Here we first discuss the simple case, where `col_x` is an 8-bit unsigned integer. Specifically, we discuss two general types of methods as baselines. As we will see later, to efficiently process equality checks with more bits, we need to combine the core idea of these two methods.
 
 ### Method A: PIR-style retrieval
 
@@ -103,7 +103,7 @@ Reorganizing this into **the batched version** where n=256 :
 |--|--|
 |Client sends|mapping = Enc([0,0,1,0,...])|
 
-> Note that we make `n` to be the same as the size of the value range for the simplicity of the discussion. For larger input value range, we need either larger `n` or use multiple ciphertexts to store it.
+> Note that we make `n` to be the same as the size of the value range for the simplicity of the discussion. For a larger input value range, we need either a larger `n` or use multiple ciphertexts to store it.
 
 To get an encrypted indicator vector with values on proper slots, we use the rotation operation as introduced in the preliminary. As a quick recap: `Rotate(Enc([0,1,2,3]),1) = Enc([1,2,3,0]), Rotate(Enc([0,1,2,3]),2) = Enc([2,3,0,1])` (key omitted for simplicity). To get the indicator of k'th record to appear in the k'th slot in the ciphertext, a direct approach is, for each record:
 - Make sure we use the correct slot in the mapping by applying a rotation. With the rotation, we move the required slot to the first position:
@@ -115,9 +115,24 @@ To get an encrypted indicator vector with values on proper slots, we use the rot
 - Add it to the result ciphertext (initialize the result ciphertext to be encryption of all zeros)
   - `result += current`
 
-> Note that for database size larger than `n`, we can chunk it into smaller databases of size=n and then get one encrypted indicator vector for each of these smaller databases.
+> Note that for database size larger than the slot number `n`, we can chunk the database into smaller databases of size=n and then get one encrypted indicator vector for each of these smaller databases. We will discuss in the later full query section how to handle the case where the number of records is not an exact multiple of the `n`. 
 
-Applying these procedure to our example database, we can compute the required encrypted indicator vector.
+--- 
+
+[TG: It will be good right here if you can explain how the case of the number of records being greater than the number of slots in a ciphertext is handled. Maybe with a concrete example. Assume maybe that number of records is double the number of slots.
+
+Also, what if the number of records is not an exactly multiple of the number of slots.
+
+Will be great to show how these cases are handled with examples.
+]
+
+- [x] :apple:
+  - expanded the explanation above
+
+---
+
+
+Applying this procedure to our example database, we can compute the required encrypted indicator vector.
 
 ```
 (database, col_b omitted)
@@ -152,14 +167,8 @@ Note that there is a simple optimization to this direct method, which saves one 
 = Enc([0,0,1,0,0,...])
 ```
 
-One problem of this approach is that, the number of required operations is linear to the size of the database. In later sections, we will see how we can further optimize the protocol to reduce the operation number.
+One problem of this approach is that, the number of required rotation operations is linear to the size of the database. In later sections, we will see how we can further optimize the protocol to reduce the operation number.
 
-[TG: It will be good right here if you can explain how the case of the number of records being greater than the number of slots in a ciphertext is handled. Maybe with a concrete example. Assume maybe that number of records is double the number of slots.
-
-Also, what if the number of records is not an exactly multiple of the number of slots.
-
-Will be great to show how these cases are handled with examples.
-]
 
 ### Method B: Bitwise circuit
 
@@ -197,11 +206,14 @@ ind =   (1 + 2 * Enc(0) * 1 - Enc(0) - 1)  # match v0
 
 Compared with method A, method B is easier to batch and requires less encrypted values for the input. However, it requires more multiplication operations which is linear to the bit width of the targetting range value. As we will discuss next, such multiplications will result in huge noise under homomorphic operation, making equality check for more bits using method B impractical.
 
-[TG: So do we ever use method B? Or, is this being discussed just as an alternative someone may think of?]
+---
+- [x] :apple: [TG: So do we ever use method B? Or, is this being discussed just as an alternative someone may think of?]
+  - The final method for more bits can be seen as a combination of methods A and B. Updated the title below to emphasize. 
+---
 
-## Equality check for more bits
+## Combining method A and method B for equality checks on more bits
 
-Real-world queries often involves equality checks for more bits. However, both methods mentioned above becomes impractical when there are more bits to be checked. For example, for 32-bit equality check,
+Real-world queries often involve equality checks for more bits. However, both methods mentioned above become impractical when there are more bits to be checked. For example, for a 32-bit equality check,
 - For method A, the client needs to send $2^{32}$ encrypted values to represent the mapping, which is communication inefficient.
 - For method B, the server needs to process $32$ sequential multiplications, which exceeds the noise budget for most sets of practical HE parameters.
 
@@ -209,12 +221,81 @@ The PrivShare protocol combines two methods to form a practical solution. The id
 
 |ABCD| == |EFGH| \<=\> (A == E) AND (B == F) AND (C == G) AND (D == H)
 
+To demonstrate with an example, for predicate
+
+```sql
+where
+   col_a = 1234567890
+```
+
+We have $1234567890_{10} = 01001001_2 * 2^{24} + 10010110_2 * 2^{16} + 00000010_2 * 2^8 + 11010010_2 * 2^0$.
+
+For an example database
+
+```csv
+rid,col_a
+0,987654321
+1,1234567890
+2,1000000210
+```
+
+We break it into
+
+```csv
+rid,col_a_24_32,col_a_16_24,col_a_8_16,col_a_0_8
+0,0b00111010,0b11011110,0b01101000,0b10110001
+1,0b01001001,0b10010110,0b00000010,0b11010010
+2,0b00111011,0b10011010,0b11001010,0b11010010
+```
+
+Then to query:
+
+```sql
+where
+    (    col_a_24_32 = 0b01001001
+     AND col_a_16_24 = 0b10010110)
+  AND
+    (    col_a_8_16  = 0b00000010
+     AND col_a_0_8   = 0b11010010)
+```
+
+We first use method A to process each 8-bit equality check, then use the boolean "AND" to combine 8-bit results similar to method B. 
+
+```
+====>
+(method A) 
+EQ_24_32 =     
+           (↓ 0b01001001'th entry)
+  Enc[...,0,1,0...] * [0,0,...,0,1 (0b00111010'th entry),0,...], 0b00111010 - 0 )  # => Enc([0,0,0,...])
++ Enc[...,0,1,0...] * [0,0,...,0,1 (0b01001001'th entry),0,...], 0b01001001 - 1 )  # => Enc([0,1,0,...])
++ Enc[...,0,1,0...] * [0,0,...,0,1 (0b00111011'th entry),0,...], 0b00111011 - 2 )  # => Enc([0,0,0,...])
+= Enc([0,1,0,...])
+
+(similarly)
+EQ_16_24 = ... = Enc([0,1,0,...])
+EQ_8_16  = ... = Enc([0,1,0,...])
+EQ_0_8   = ... = Enc([0,1,1,...])
+
+(method B)
+    (↓ ciphertext multiplication used here)
+EQ =   EQ_24_32 ( Enc([0,1,0,...]) )
+     * EQ_16_24 ( Enc([0,1,0,...]) )
+     * EQ_8_16  ( Enc([0,1,0,...]) )
+     * EQ_0_8   ( Enc([0,1,1,...]) )
+   =              Enc([0,1,0,...])  # indicating that the second record is selected
+```
+
 In this way, we break one 32-bit equality check into four 8-bit equality checks and three AND operations. We solve both problems:
-- As only four mappings of length $2^8$ is required, the communication is still efficient.
+- As only four mappings of length $2^8$ are required, the communication is still efficient.
 - As only three AND operations are involved (three consequent multiplications), the noise budget is still sufficient.
 
-> We select 8-bit equality check as it works well in most cases under our default HE parameters. In practice, one might also select a method-A building block with different bit widths to achieve the best trade-offs.
+> We select the 8-bit equality check as it works well in most cases under our default HE parameters. In practice, one might also select a method-A building block with different bit widths to achieve the best trade-offs.
 
-Similarly, we can support equality checks for 16 bits, 64 bits and more. 
+Similarly, we can support equality checks for 16 bits, 64 bits, and more. 
 
-[TG: Let's show a concrete example of this hybrid method. The reason I'm asking is that you never discussed the batched version of Method B. A concrete example will help make things very precise.]
+---
+
+- [x] :apple: [TG: Let's show a concrete example of this hybrid method. The reason I'm asking is that you never discussed the batched version of Method B. A concrete example will help make things very precise.]
+  - example added
+
+---
