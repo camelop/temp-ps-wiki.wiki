@@ -20,7 +20,8 @@ The operation can be summarized as applying elementwise mapping for the db vecto
 - get bit width: f([4, 2, 7, ...]) = Enc([3, 2, 3, ...]) 
 
 Below we show that such a primitive helps construct not only equality checks but also range queries. 
-As it is not directly relevant to the protocol, for readers interested in how the other operations above are concretely done, please check later sections. 
+
+For readers interested in how the other operations above are concretely done, as they are not directly relevant to the protocol here, please check later sections. 
 
 ---
 
