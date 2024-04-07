@@ -32,3 +32,4 @@ Input:
 
 Note that the same optimizations to reduce rotation operations discussed in earlier sections also work here.
 
+> "Why not just calculate the square in plaintext?" The key idea here is that the mapping function to be applied can be hidden from the server. For example, it is possible for the client to ask the server to compute either square or bit width, but refuse to tell which computation is performed. Similarly, the client can also run a max(input, x) function with x hidden. 
