@@ -18,3 +18,5 @@
   - [Efficient Multi-Cipher Reduction](./Efficient-Multi‐Cipher-Reduction)
 - System Optimizations
   - :construction: [Paralization](./Paralization)
+- Misc
+  - [Elementwise Mapping - Extra Use Cases](./Elementwise-Mapping---Extra-Use-Cases)
