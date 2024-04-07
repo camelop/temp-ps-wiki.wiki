@@ -263,7 +263,7 @@ We first use method A to process each 8-bit equality check, then use the boolean
 
 ```
 ====>
-(method A) 
+(idea from method A) 
 EQ_24_32 =     
            (↓ 0b01001001'th entry)
   Enc[...,0,1,0...] * [0,0,...,0,1 (0b00111010'th entry),0,...], 0b00111010 - 0 )  # => Enc([0,0,0,...])
@@ -276,7 +276,7 @@ EQ_16_24 = ... = Enc([0,1,0,...])
 EQ_8_16  = ... = Enc([0,1,0,...])
 EQ_0_8   = ... = Enc([0,1,1,...])
 
-(method B)
+(then, idea from method B)
     (↓ ciphertext multiplication used here)
 EQ =   EQ_24_32 ( Enc([0,1,0,...]) )
      * EQ_16_24 ( Enc([0,1,0,...]) )
