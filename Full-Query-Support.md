@@ -28,6 +28,9 @@ We need to combine the protocol building blocks mentioned earlier.
 
 # :construction: below to be revised
 
+## End to end flow
+- Discuss when the database size is not an exact multiple of slot number `n`
+
 ## Group by
 
 ```sql
