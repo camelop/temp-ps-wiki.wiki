@@ -2,21 +2,37 @@
 
 In previous sections, we explained how we can use PIR-style retrieval to achieve 8-bit equality check (method A). However, the building block could be extended to have a more general functionality. Specifically, assuming batched ciphertext with $n=2^8$
 - Consider a list of 8-bit record values on the server: db = [r0, r1, ...]
-- Consider a mapping sent by the client with 8-bit keys: mapping = Enc([v0, v1, ...]) (length: 256)
+- Consider a mapping sent by the client with 8-bit keys: mapping = Enc(v) (length: 256), where v=[v0, v1, ...]
 
 Following the same procedure in method A, the server can compute
-- result = Enc([v[r0], v[r1], ...])
+- result = Enc([v[r0], v[r1], ...]), where v[r0] is the r0'th value in the mapping being encrypted
 
-[TG: I did not understand this notation. What does v[r0] mean?]
+---
+
+- [x] :apple: [TG: I did not understand this notation. What does v[r0] mean?]
+  - fixed the notation a bit
+
+---
 
 The operation can be summarized as applying elementwise mapping for the db vector. One can also think of the procedure as applying an arbitrary hidden function defined by the mapping to the original database. Under this view, one can construct many new interesting homomorphic operations in addition to PIR-style retrieval. For example,
 - square: f([4, 2, 7, ...]) = Enc([16, 4, 49, ...])
 - relu-like op, e.g. max(input, 10), where 10 is hidden: f([12, 5, 11]) = Enc([12, 10, 11, ...])
 - get bit width: f([4, 2, 7, ...]) = Enc([3, 2, 3, ...]) 
 
+Below we show that such a primitive helps construct not only equality checks but also range queries. 
+For readers interested in how the other operations above are concretely done, please check later sections. 
+
+---
+
 [TG: The above is interesting. But two suggestions: 
 1. Move this discussion to after discussing the range query.
 2. Give a concrete example. It isn't immediately clear to me how this will work. Can you explain the square function with a concrete example?]
+
+- [x] :apple:
+  - In terms of moving it; actually, here we extend the idea from eq check, and it is helpful to introduce this before introducing the mapping in the range query. Also it might be harder to reintroduce the background later.
+    - Given this situation, I'm adding an extra section to expand on this & added a transition par to smooth the discussion.
+
+---
 
 > Note that the output (the mapping result) is not limited to 8 bits. In practice, the bit width of the output is determined by the HE parameters instead of the protocol.
 
@@ -70,7 +86,7 @@ rid,col_a
 = Enc([0,1,1,1,0,...])
 ```
 
-Note that similar to method B for 8-bit equality check, we can also construct comparator boolean circuit for 8-bit range queries. Because it has the same noise problem as in equality checks, here we omit the details.
+Note that similar to method B for 8-bit equality check, we can also construct a comparator boolean circuit for 8-bit range queries. Because it has the same noise problem as the one in equality checks, here we omit the details.
 
 ## Range query on more bits
 
