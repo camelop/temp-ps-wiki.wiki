@@ -12,7 +12,7 @@
   - [Filtering - Equality Check](./Filtering-‐-Equality-Check)
   - [Filtering - Range Query](./Filtering-‐-Range-Query)
   - [Aggregating](./Aggregating)
-  - :construction: [Full Query Support](./Full-Query-Support)
+  - [Full Query Support](./Full-Query-Support)
 - Core Protocol Optimizations
   - [Efficient Batched Elementwise Mapping](./Efficient-Batched-Elementwise-Mapping)
   - [Efficient Multi-Cipher Reduction](./Efficient-Multi‐Cipher-Reduction)
